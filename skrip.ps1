@@ -4,6 +4,7 @@ $Username    = "raznul.razak"
 $StaffID     = "A123457"
 $Title       = "Senior HR Executive"
 $Department  = "HR"
+$OUPath      = "OU=HR,OU=EndUsers,DC=gagah,DC=net"
 $Company     = "Kukuh Global Sdn Bhd"
 $City        = "Petaling Jaya"
 $Manager     = "ahmad.muzaffar"
@@ -24,7 +25,7 @@ $UserParams = @{
     Manager               = $Manager
     SamAccountName        = $Username
     UserPrincipalName     = "$Username@$Domain"
-    Path                  = "OU=HR,OU=EndUser,DC=gagah,DC=net"
+    Path                  = $OUPath
     AccountPassword       = $Password
     ChangePasswordAtLogon = $true
     Enabled               = $true
