@@ -5,9 +5,9 @@ $StaffID     = "A123457"
 $Title       = "Senior HR Executive"
 $Department  = "HR"
 $OUPath      = "OU=HR,OU=EndUsers,DC=gagah,DC=net"
+$Manager     = "ahmad.muzaffar"
 $Company     = "Kukuh Global Sdn Bhd"
 $City        = "Petaling Jaya"
-$Manager     = "ahmad.muzaffar"
 $Domain      = "gagah.net"
 $Password  = Read-Host "Masukkan password sementara" -AsSecureString
 
