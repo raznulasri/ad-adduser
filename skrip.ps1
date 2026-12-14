@@ -1,21 +1,22 @@
-$Password  = Read-Host "Masukkan password sementara" -AsSecureString
-$Username  = "raznul.razak"
-$FirstName = "Raznul Asri"
-$LastName  = "Abdul Razak"
-$Description = "A123457"
+$FirstName   = "Raznul Asri"
+$LastName    = "Abdul Razak"
+$Username    = "raznul.razak"
+$StaffID     = "A123457"
 $Title       = "Senior HR Executive"
 $Department  = "HR"
+$OUPath      = "OU=HR,OU=EndUsers,DC=gagah,DC=net"
+$Manager     = "ahmad.muzaffar"
 $Company     = "Kukuh Global Sdn Bhd"
 $City        = "Petaling Jaya"
-$Manager   = "ahmad.muzaffar"
-$Domain    = "gagah.net"
+$Domain      = "gagah.net"
+$Password  = Read-Host "Masukkan password sementara" -AsSecureString
 
 $UserParams = @{
     Name                  = "$FirstName $LastName"
     GivenName             = $FirstName
     Surname               = $LastName
     DisplayName           = "$FirstName $LastName"
-    Description           = $Description
+    Description           = $StaffID
     EmailAddress          = "$Username@kukuhglobal.com"
     Title                 = $Title
     Department            = $Department
@@ -24,7 +25,7 @@ $UserParams = @{
     Manager               = $Manager
     SamAccountName        = $Username
     UserPrincipalName     = "$Username@$Domain"
-    Path                  = "OU=HR,OU=EndUser,DC=gagah,DC=net"
+    Path                  = $OUPath
     AccountPassword       = $Password
     ChangePasswordAtLogon = $true
     Enabled               = $true
@@ -44,7 +45,7 @@ Get-ADUser $Username -Properties DisplayName, Description, EmailAddress, Title, 
     Select-Object @{Name="Login Name"; Expression={$_.SamAccountName}},
                   @{Name="TempPassword"; Expression={$PlainPassword}},
                   DisplayName,
-                  Description,
+                  @{Name="Staff ID"; Expression={$_.Description}},
                   EmailAddress,
                   Title,
                   Department,
