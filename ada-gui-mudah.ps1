@@ -59,20 +59,20 @@ function Add-InputField {
 # ==========================================
 # 2. MEDAN INPUT BORANG
 # ==========================================
-Add-InputField -Key "FirstName"  -LabelText "First Name:"         -DefaultValue "Raznul Asri"
-Add-InputField -Key "LastName"   -LabelText "Last Name:"          -DefaultValue "Abdul Razak"
-Add-InputField -Key "Username"   -LabelText "Username (Logon):"   -DefaultValue "raznul.razak"
-Add-InputField -Key "StaffID"    -LabelText "Staff ID:"           -DefaultValue "A123457"
-Add-InputField -Key "Title"      -LabelText "Jawatan (Title):"    -DefaultValue "Senior HR Executive"
-Add-InputField -Key "Department" -LabelText "Jabatan (Dept):"     -DefaultValue "HR"
-Add-InputField -Key "Division"   -LabelText "Division:"           -DefaultValue "Corporate Services"
-Add-InputField -Key "Office"     -LabelText "Pejabat (Office):"   -DefaultValue "HQ"
-Add-InputField -Key "Fax"        -LabelText "HOD"                 -DefaultValue "Kyo Kusanagi"
-Add-InputField -Key "Manager"    -LabelText "Direct Supervisor(Username):" -DefaultValue "ahmad.muzaffar"
-Add-InputField -Key "Company"    -LabelText "Syarikat:"           -DefaultValue "Kukuh Global Sdn Bhd"
-Add-InputField -Key "City"       -LabelText "Bandar:"             -DefaultValue "Petaling Jaya"
-Add-InputField -Key "State"      -LabelText "Negeri (State):"     -DefaultValue "Selangor"
-Add-InputField -Key "Domain"     -LabelText "Domain:"             -DefaultValue "gagah.net"
+Add-InputField -Key "FirstName"  -LabelText "First Name:"                   -DefaultValue "Raznul Asri"
+Add-InputField -Key "LastName"   -LabelText "Last Name:"                    -DefaultValue "Abdul Razak"
+Add-InputField -Key "Username"   -LabelText "Username (Logon):"             -DefaultValue "raznul.razak"
+Add-InputField -Key "StaffID"    -LabelText "Staff ID:"                     -DefaultValue "A123457"
+Add-InputField -Key "Title"      -LabelText "Jawatan (Title):"              -DefaultValue "Senior HR Executive"
+Add-InputField -Key "Department" -LabelText "Jabatan (Dept):"               -DefaultValue "HR"
+Add-InputField -Key "Division"   -LabelText "Division:"                     -DefaultValue "Corporate Services"
+Add-InputField -Key "Office"     -LabelText "Pejabat (Office):"             -DefaultValue "HQ"
+Add-InputField -Key "Fax"        -LabelText "HOD"                           -DefaultValue "Kyo Kusanagi"
+Add-InputField -Key "Manager"    -LabelText "Direct Supervisor(Username):"  -DefaultValue "ahmad.muzaffar"
+Add-InputField -Key "Company"    -LabelText "Syarikat:"                     -DefaultValue "Kukuh Global Sdn Bhd"
+Add-InputField -Key "City"       -LabelText "Bandar:"                       -DefaultValue "Petaling Jaya"
+Add-InputField -Key "State"      -LabelText "Negeri (State):"               -DefaultValue "Selangor"
+Add-InputField -Key "Domain"     -LabelText "Domain:"                       -DefaultValue "gagah.net"
 
 $ouList = @(
     "OU=HR,OU=EndUsers,DC=gagah,DC=net",
