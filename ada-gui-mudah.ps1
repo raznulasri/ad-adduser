@@ -56,6 +56,32 @@ function Add-InputField {
     $script:yPos += 35
 }
 
+# Gabungkan OU (tanpa DC) dengan Domain (menjadi DC=gagah,DC=net) di belakang tabir
+function Resolve-FullOUPath {
+    param (
+        [string]$OUInput,
+        [string]$DomainName
+    )
+
+    $ouTrimmed = $OUInput.Trim().TrimEnd(",")
+    if ($ouTrimmed -match "(?i)(^|,)DC=") {
+        return $ouTrimmed
+    }
+
+    $dcParts = @()
+    foreach ($part in ($DomainName.Trim() -split "\.")) {
+        if (-not [string]::IsNullOrWhiteSpace($part)) {
+            $dcParts += "DC=$part"
+        }
+    }
+
+    if ($dcParts.Count -gt 0) {
+        return "$ouTrimmed,$($dcParts -join ',')"
+    }
+
+    return $ouTrimmed
+}
+
 # ==========================================
 # 2. MEDAN INPUT BORANG
 # ==========================================
@@ -67,7 +93,7 @@ Add-InputField -Key "Title"      -LabelText "Jawatan (Title):"              -Def
 Add-InputField -Key "Department" -LabelText "Jabatan (Dept):"               -DefaultValue "HR"
 Add-InputField -Key "Division"   -LabelText "Division:"                     -DefaultValue "Corporate Services"
 Add-InputField -Key "Office"     -LabelText "Pejabat (Office):"             -DefaultValue "HQ"
-Add-InputField -Key "Fax"        -LabelText "HOD"                           -DefaultValue "Kyo Kusanagi"
+Add-InputField -Key "Fax"        -LabelText "HOD:"                          -DefaultValue "Kyo Kusanagi"
 Add-InputField -Key "Manager"    -LabelText "Direct Supervisor(Username):"  -DefaultValue "ahmad.muzaffar"
 Add-InputField -Key "Company"    -LabelText "Syarikat:"                     -DefaultValue "Kukuh Global Sdn Bhd"
 Add-InputField -Key "City"       -LabelText "Bandar:"                       -DefaultValue "Petaling Jaya"
@@ -75,12 +101,12 @@ Add-InputField -Key "State"      -LabelText "Negeri (State):"               -Def
 Add-InputField -Key "Domain"     -LabelText "Domain:"                       -DefaultValue "gagah.net"
 
 $ouList = @(
-    "OU=HR,OU=EndUsers,DC=gagah,DC=net",
-    "OU=IT,OU=EndUsers,DC=gagah,DC=net",
-    "OU=Finance,OU=EndUsers,DC=gagah,DC=net",
-    "OU=Operations,OU=EndUsers,DC=gagah,DC=net"
+    "OU=HR,OU=EndUsers",
+    "OU=IT,OU=EndUsers",
+    "OU=Finance,OU=EndUsers",
+    "OU=Operations,OU=EndUsers"
 )
-Add-InputField -Key "OUPath"     -LabelText "OU Path:"            -DefaultValue "OU=HR,OU=EndUsers,DC=gagah,DC=net" -IsDropdown $true -DropdownItems $ouList
+Add-InputField -Key "OUPath"     -LabelText "OU Path:"            -DefaultValue "OU=HR,OU=EndUsers" -IsDropdown $true -DropdownItems $ouList
 Add-InputField -Key "Password"   -LabelText "Password Sementara:" -IsPassword $true
 
 # Auto-jana Username apabila FirstName atau LastName ditaip
@@ -155,7 +181,7 @@ $btnCreate.Add_Click({
     $City       = $controls["City"].Text.Trim()
     $State      = $controls["State"].Text.Trim()
     $Domain     = $controls["Domain"].Text.Trim()
-    $OUPath     = $controls["OUPath"].Text.Trim()
+    $FullOUPath = Resolve-FullOUPath -OUInput $controls["OUPath"].Text -DomainName $Domain
     $PlainPass  = $controls["Password"].Text
 
     # Validasi input asas
@@ -215,7 +241,7 @@ OU / DN      : $($existingDetails.DistinguishedName)
             City                  = $City
             SamAccountName        = $Username
             UserPrincipalName     = "$Username@$Domain"
-            Path                  = $OUPath
+            Path                  = $FullOUPath
             AccountPassword       = $SecurePassword
             ChangePasswordAtLogon = $true
             Enabled               = $true
@@ -263,11 +289,12 @@ Title        : $($createdUser.Title)
 Department   : $($createdUser.Department)
 Division     : $($createdUser.Division)
 Office       : $($createdUser.Office)
-Fax          : $($createdUser.Fax)
+HOD          : $($createdUser.Fax)
 Company      : $($createdUser.Company)
 City         : $($createdUser.City)
 State        : $($createdUser.State)
-Manager      : $managerDisplay
+Supervisor   : $managerDisplay
+OU Path      : $FullOUPath
 Enabled      : $($createdUser.Enabled)
 "@
 
